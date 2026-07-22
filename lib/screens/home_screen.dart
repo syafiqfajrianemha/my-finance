@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_finance/screens/add_transaction_screen.dart';
+import 'package:my_finance/screens/saving_goal_screen.dart';
+import 'package:my_finance/screens/currency_screen.dart';
 import 'package:my_finance/services/transaction_provider.dart';
 import 'package:my_finance/utlis/formatter.dart';
 import 'package:my_finance/widgets/transaction_tile.dart';
@@ -24,8 +26,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // buat untuk ke currency screen
     return Scaffold(
-      appBar: AppBar(title: const Text('MyFinance'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('MyFinance'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: 'Saving Goals',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SavingGoalScreen(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.savings_outlined),
+          ),
+          IconButton(
+            tooltip: 'Currency Rates',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CurrencyScreen()),
+              );
+            },
+            icon: const Icon(Icons.currency_exchange),
+          ),
+        ],
+      ),
       body: Consumer<TransactionProvider>(
         builder: (context, provider, child) {
           return Column(

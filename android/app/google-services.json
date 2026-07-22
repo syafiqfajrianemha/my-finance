@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "122229555920",
+    "firebase_url": "https://my-finance-9c097-default-rtdb.firebaseio.com",
+    "project_id": "my-finance-9c097",
+    "storage_bucket": "my-finance-9c097.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:122229555920:android:a3f0975c343d0b6a5a54d5",
+        "android_client_info": {
+          "package_name": "com.example.my_finance"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBzjHIx_EkUf6OEOvmLF0s1kWOPUfPFVM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

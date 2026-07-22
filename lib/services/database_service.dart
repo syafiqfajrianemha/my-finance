@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart' hide Transaction;
 import 'package:path/path.dart';
 import '../models/transaction.dart';
 import '../models/category.dart';
+import '../models/saving_goal.dart';
 
 /// Service untuk mengelola akses database SQLite lokal.
 ///
@@ -25,7 +26,12 @@ class DatabaseService {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(path, version: 1, onCreate: _createDB);
+    return await openDatabase(
+      path,
+      version: 2,
+      onCreate: _createDB,
+      onUpgrade: _onUpgrade,
+    );
   }
 
   Future<void> _createDB(Database db, int version) async {
@@ -49,12 +55,36 @@ class DatabaseService {
       )
     ''');
 
+    await db.execute('''
+      CREATE TABLE saving_goals (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama_tujuan TEXT NOT NULL,
+        target_nominal REAL NOT NULL,
+        terkumpul REAL NOT NULL,
+        deadline TEXT
+      )
+    ''');
+
     // Isi kategori default agar aplikasi tidak kosong saat pertama dibuka
     final batch = db.batch();
     for (final kategori in daftarKategoriDefault()) {
       batch.insert('categories', kategori.toJson()..remove('id'));
     }
     await batch.commit(noResult: true);
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('''
+        CREATE TABLE IF NOT EXISTS saving_goals (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          nama_tujuan TEXT NOT NULL,
+          target_nominal REAL NOT NULL,
+          terkumpul REAL NOT NULL,
+          deadline TEXT
+        )
+      ''');
+    }
   }
 
   // ============================================================
@@ -96,6 +126,37 @@ class DatabaseService {
   Future<int> deleteTransaction(int id) async {
     final db = await instance.database;
     return await db.delete('transactions', where: 'id = ?', whereArgs: [id]);
+  }
+
+  // ------------------------------------------------------------
+  // CRUD Saving Goal
+  // ------------------------------------------------------------
+
+  Future<int> insertSavingGoal(SavingGoal goal) async {
+    final db = await instance.database;
+    final map = goal.toJson()..remove('id');
+    return await db.insert('saving_goals', map);
+  }
+
+  Future<List<SavingGoal>> getAllSavingGoals() async {
+    final db = await instance.database;
+    final result = await db.query('saving_goals', orderBy: 'id DESC');
+    return result.map((json) => SavingGoal.fromJson(json)).toList();
+  }
+
+  Future<int> updateSavingGoal(SavingGoal goal) async {
+    final db = await instance.database;
+    return await db.update(
+      'saving_goals',
+      goal.toJson(),
+      where: 'id = ?',
+      whereArgs: [goal.id],
+    );
+  }
+
+  Future<int> deleteSavingGoal(int id) async {
+    final db = await instance.database;
+    return await db.delete('saving_goals', where: 'id = ?', whereArgs: [id]);
   }
 
   // ------------------------------------------------------------

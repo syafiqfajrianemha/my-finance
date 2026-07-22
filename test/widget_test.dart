@@ -1,30 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:my_finance/main.dart';
+import 'package:my_finance/models/saving_goal.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyFinanceApp());
+  test('saving goal fromJson and toJson works correctly', () {
+    final goal = SavingGoal(
+      id: 3,
+      namaTujuan: 'Dana Darurat',
+      targetNominal: 5000000,
+      terkumpul: 1250000,
+      deadline: DateTime(2027, 1, 1),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final map = goal.toJson();
+    final parsed = SavingGoal.fromJson(map);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(parsed.id, 3);
+    expect(parsed.namaTujuan, 'Dana Darurat');
+    expect(parsed.targetNominal, 5000000);
+    expect(parsed.terkumpul, 1250000);
+    expect(parsed.deadline, DateTime(2027, 1, 1));
   });
 }
