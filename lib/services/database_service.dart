@@ -70,8 +70,7 @@ class DatabaseService {
   /// Harus mengembalikan id baru yang otomatis dibuat SQLite.
   Future<int> insertTransaction(Transaction transaction) async {
     final db = await instance.database;
-    final map = await transaction.toJson()
-      ..remove('id');
+    final map = transaction.toJson()..remove('id');
     return await db.insert("transactions", map);
   }
 

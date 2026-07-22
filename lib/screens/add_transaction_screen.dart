@@ -89,7 +89,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                   labelText: 'Kategori',
                   border: OutlineInputBorder(),
                 ),
-                value: _categoryIdTerpilih,
+                initialValue: _categoryIdTerpilih,
                 items: provider.categories.map((kategori) {
                   return DropdownMenuItem(
                     value: kategori.id,

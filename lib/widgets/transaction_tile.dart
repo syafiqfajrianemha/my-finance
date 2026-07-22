@@ -26,8 +26,8 @@ class TransactionTile extends StatelessWidget {
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: isIncome
-            ? Colors.green.withOpacity(0.15)
-            : Colors.red.withOpacity(0.15),
+            ? Colors.green.withValues(alpha: 0.15)
+            : Colors.red.withValues(alpha: 0.15),
         child: Icon(
           isIncome ? Icons.arrow_upward : Icons.arrow_downward,
           color: isIncome ? Colors.green : Colors.red,
